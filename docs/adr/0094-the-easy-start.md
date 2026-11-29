@@ -96,7 +96,10 @@ start: one set fewer of each, session 3 of 8 (until at least 31 Dec)."
 16. **The light start's effort cap:** each set's target is the bottom of its range (decision 10's
     hold included). A weight is as the person sets it.
 17. **"One more easy week" at most twice** in an easy start: it adds 7 days to the phase that just
-    ended. A restart (9) begins again with none used.
+    ended, counted from the day it ended (its sessions are already done, so the 7 days alone
+    decide), and so brings that phase back for a week. Its notice isn't written again when the
+    phase ends the second time: each is written once (8), and the overview's first session of the
+    next phase still says so. A restart (9) begins again with none used and nothing told.
 
 ## Stored
 
@@ -110,7 +113,11 @@ start: one set fewer of each, session 3 of 8 (until at least 31 Dec)."
 - `easy_start_told` (`light`, `lower`, `done`): the last phase a notice was written for, so each is
   written once.
 
-One migration, so its release changes live data. These are ordinary settings: in the export, kept
+A restart sets `easy_start_from` to the day, both week counts to 0 and `easy_start_told` to null.
+"One more easy week" changes only its week count.
+
+One migration, so its release changes live data. The three not-null columns (`easy_start` and the
+two week counts) get a server default (false, 0), so adding them to existing rows works on SQLite. These are ordinary settings: in the export, kept
 on a walkthrough consent withdrawal like minutes and kit (ADR-0092 Decided 2).
 
 The default comes from the walk-through's answers (65 and over is capped at level 3), so a stored
