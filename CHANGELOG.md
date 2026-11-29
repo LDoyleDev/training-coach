@@ -4,6 +4,30 @@ All notable changes are documented here by [release-please](https://github.com/g
 from [Conventional Commits](https://www.conventionalcommits.org/). Versions follow
 [SemVer](https://semver.org/).
 
+## [1.23.0](https://github.com/LDoyleDev/training-coach/compare/v1.22.0...v1.23.0) (2026-11-29)
+
+
+### Features
+
+* **api:** the easy start changes the day's plan and holds Move up ([#748](https://github.com/LDoyleDev/training-coach/issues/748)) ([ec51690](https://github.com/LDoyleDev/training-coach/commit/ec5169001234f52b9b250cf94dc8dc678292f0ef))
+* **api:** the easy start on Account, Today and the walk-through's Save ([#746](https://github.com/LDoyleDev/training-coach/issues/746)) ([36ebc41](https://github.com/LDoyleDev/training-coach/commit/36ebc419b849ead45101ece46370d51b9ce8cdfd))
+* **api:** the easy start's line on the overview and in the morning ([#749](https://github.com/LDoyleDev/training-coach/issues/749)) ([b5b483d](https://github.com/LDoyleDev/training-coach/commit/b5b483d2cae6b652530d484010709b25b594ed11))
+* **db:** the easy start's five settings and its service ([#745](https://github.com/LDoyleDev/training-coach/issues/745)) ([9dac02f](https://github.com/LDoyleDev/training-coach/commit/9dac02f5c6a80e3d559086e7f307a9f6c90d8a4e))
+* **domain:** the easy start's phases, counted in sessions with days as a floor ([#744](https://github.com/LDoyleDev/training-coach/issues/744)) ([e6883e6](https://github.com/LDoyleDev/training-coach/commit/e6883e6ceb1c584d3f828ae1c2fef71c1acb3e39))
+* **web:** the easy start's offers on Today and its line on Plan ([#750](https://github.com/LDoyleDev/training-coach/issues/750)) ([8ab5fc1](https://github.com/LDoyleDev/training-coach/commit/8ab5fc1d1d5861e5b04e7514aad7732146890074))
+* **web:** the easy start's switch on the walk-through and Account ([#747](https://github.com/LDoyleDev/training-coach/issues/747)) ([4537fdf](https://github.com/LDoyleDev/training-coach/commit/4537fdf4e64962a72e36a18a887e0651ca56a4bb))
+
+
+### Bug Fixes
+
+* **domain:** a light-start day replays against the bottom it aimed for ([#751](https://github.com/LDoyleDev/training-coach/issues/751)) ([727ccba](https://github.com/LDoyleDev/training-coach/commit/727ccba2d7383ae7c5761ef11e1e1a247aed0505))
+
+
+### Documentation
+
+* **docs:** ADR-0094, the easy start, with Liam's 17 decisions ([#742](https://github.com/LDoyleDev/training-coach/issues/742)) ([2a20ba7](https://github.com/LDoyleDev/training-coach/commit/2a20ba70cc8f674c5256469f75d29f6ee51aad0c))
+* session log for 1.22.0 ([#735](https://github.com/LDoyleDev/training-coach/issues/735)) ([3a9005a](https://github.com/LDoyleDev/training-coach/commit/3a9005a162914d71cc71d295e701d861db76c258))
+
 ## [1.22.0](https://github.com/LDoyleDev/training-coach/compare/v1.21.0...v1.22.0) (2026-11-11)
 
 
