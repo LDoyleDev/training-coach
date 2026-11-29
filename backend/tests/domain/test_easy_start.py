@@ -53,6 +53,13 @@ def test_workouts_before_since_dont_count() -> None:
     assert state(setting, days(0, 2, 4, 10), day(11)).count == 1
 
 
+def test_workouts_while_it_was_off_still_count() -> None:
+    # off for the month after the first workout, then on again: those sessions counted (Decided 5)
+    month = days(0, 2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28, 30, 32, 35, 37, 39, 42)
+    assert state(Setting(False, since=day(0)), month, day(30)).phase is Phase.OFF
+    assert state(Setting(True, since=day(0)), month, day(43)).phase is Phase.DONE
+
+
 def test_the_light_start_counts_sessions_before_the_day() -> None:
     now = state(ON, THREE_A_WEEK, day(5))
     assert (now.phase, now.count, now.of, now.until) == (Phase.LIGHT, 3, 4, day(14))
