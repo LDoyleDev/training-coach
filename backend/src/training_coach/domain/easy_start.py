@@ -68,14 +68,16 @@ class State:
     extend: Phase | None = None  # the phase "One more easy week" would bring back
 
 
-def _ended(start: date, floor: date, days: Sequence[date], sessions: int) -> date | None:
+def _ended(
+    start: date, floor: date, days: Sequence[date], sessions: int, weeks: int
+) -> date | None:
     """The day a phase that began on ``start`` is over: the later of ``floor`` and the day
-    after its ``sessions``-th session (``days`` all its sessions' days, in order). None: not
-    yet known, too few sessions."""
+    after its ``sessions``-th session (``days`` all its sessions' days, in order), then
+    ``weeks`` easy weeks on from that day. None: not yet known, too few sessions."""
     inside = [d for d in days if d >= start]
     if len(inside) < sessions:
         return None
-    return max(floor, inside[sessions - 1] + timedelta(days=1))
+    return max(floor, inside[sessions - 1] + timedelta(days=1)) + EXTRA_WEEK * weeks
 
 
 def state(setting: Setting, done: Sequence[date], today: date) -> State:
@@ -88,36 +90,39 @@ def state(setting: Setting, done: Sequence[date], today: date) -> State:
     if not before:
         return State(Phase.WAITING)
     start = days[0]
-    light_floor = start + LIGHT_DAYS + EXTRA_WEEK * setting.weeks_light
-    light_end = _ended(start, light_floor, before, LIGHT_SESSIONS)
+    # An easy week adds 7 days to the day the phase ended, whether its days or its sessions
+    # ended it; until then (too few sessions) it moves the floor.
+    light_end = _ended(start, start + LIGHT_DAYS, before, LIGHT_SESSIONS, setting.weeks_light)
     used = setting.weeks_light + setting.weeks_lower
     gap = today - before[-1] >= GAP
     if light_end is None or today < light_end:
         count = len(before)
-        light_soonest = max(light_floor, today + timedelta(days=1))
+        light_until = light_end or start + LIGHT_DAYS + EXTRA_WEEK * setting.weeks_light
+        light_soonest = max(light_until, today + timedelta(days=1))
         lower_soonest = light_soonest + LOWER_DAYS + EXTRA_WEEK * setting.weeks_lower
         return State(
             Phase.LIGHT,
             count=count,
             of=LIGHT_SESSIONS,
-            until=light_floor,
+            until=light_until,
             over_from=lower_soonest,
-            ending=count + 1 >= LIGHT_SESSIONS and light_floor - today <= ENDING_WITHIN,
+            ending=count + 1 >= LIGHT_SESSIONS and light_until - today <= ENDING_WITHIN,
             restart=gap,
         )
     left = used < MOST_EXTRA_WEEKS
-    lower_floor = light_end + LOWER_DAYS + EXTRA_WEEK * setting.weeks_lower
-    lower_end = _ended(light_end, lower_floor, before, LOWER_SESSIONS)
+    lower_floor = light_end + LOWER_DAYS
+    lower_end = _ended(light_end, lower_floor, before, LOWER_SESSIONS, setting.weeks_lower)
     if lower_end is None or today < lower_end:
         count = sum(1 for d in before if d >= light_end)
+        lower_until = lower_end or lower_floor + EXTRA_WEEK * setting.weeks_lower
         return State(
             Phase.LOWER,
             count=count,
             of=LOWER_SESSIONS,
-            until=lower_floor,
-            over_from=lower_floor,
+            until=lower_until,
+            over_from=lower_until,
             fresh=count == 0,
-            ending=count + 1 >= LOWER_SESSIONS and lower_floor - today <= ENDING_WITHIN,
+            ending=count + 1 >= LOWER_SESSIONS and lower_until - today <= ENDING_WITHIN,
             restart=gap,
             extend=Phase.LIGHT if left and today < light_end + EXTRA_WEEK else None,
         )
