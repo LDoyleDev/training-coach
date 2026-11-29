@@ -130,7 +130,10 @@ Decided 2).
 
 The default comes from the walk-through's answers (65 and over is capped at level 3), so a stored
 `true` sits close to "65 or over, or low function". The person sees it and decides before Save, as
-with the levels saved there; the DPIA gets a row for it.
+with the levels saved there; the DPIA gets a row for it. Keeping it on a withdrawal waits on the
+lawyer's answer there: if a setting like this counts as health data, a withdrawal turns it off
+and clears `easy_start_from` for everyone who withdraws, since nothing records whether it was
+defaulted or chosen. Until then nobody outside family and friends joins (ADR-0090).
 
 ## Options considered
 
