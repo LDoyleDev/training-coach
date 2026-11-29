@@ -116,6 +116,19 @@ def test_one_more_easy_week_brings_the_light_start_back() -> None:
     assert state(ON, THREE_A_WEEK, day(21)).extend is None  # 7 days on: no longer offered
 
 
+def test_one_more_easy_week_adds_7_days_to_a_phase_its_sessions_ran_long() -> None:
+    weekly = days(0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84)
+    lower = state(ON, weekly, day(23))  # the 4th session on day 21: the light start ended day 22
+    assert (lower.phase, lower.extend) == (Phase.LOWER, Phase.LIGHT)
+    again = state(extended(ON, Phase.LIGHT), weekly, day(23))
+    assert (again.phase, again.until) == (Phase.LIGHT, day(29))
+    assert state(extended(ON, Phase.LIGHT), weekly, day(29)).phase is Phase.LOWER
+    done = state(ON, weekly, day(78))  # the 8th from day 29 on day 77: one set lower ended day 78
+    assert (done.phase, done.extend) == (Phase.DONE, Phase.LOWER)
+    back = state(extended(ON, Phase.LOWER), weekly, day(78))
+    assert (back.phase, back.until, back.over_from) == (Phase.LOWER, day(85), day(85))
+
+
 def test_one_more_easy_week_brings_one_set_lower_back() -> None:
     done = state(ON, THREE_A_WEEK, day(43))
     assert done.extend is Phase.LOWER
