@@ -85,6 +85,23 @@ def test_top_for_my_kit_only_at_the_top_of_the_rep_range(
         assert (f"top for my kit: {unlock}" in text) is shown
 
 
+def test_ready_reads_as_hold_in_the_light_start(
+    plan: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-0094 Decided 10, from review: the AI isn't told an exercise is ready to move up
+    while Move up waits, in the summary or one exercise's view (MCP get_exercise)."""
+    rows = [replace(s, status=Progress.READY) for s in progress.overview(plan)]
+    monkeypatch.setattr(progress, "overview", lambda _session, rows=rows: rows)
+    slug = rows[0].slug
+    for waits in (False, True):
+        monkeypatch.setattr(progress, "holding", lambda _session, _on, waits=waits: waits)
+        text = _section(summary(plan, TODAY, Options(weeks=4)), "## Exercises")
+        one = ai_summary.exercise(plan, slug, None, TODAY)
+        assert one is not None
+        assert ("ready to move up" in text) is not waits
+        assert ("ready to move up" in one) is not waits
+
+
 def test_sessions_in_the_period_with_their_sets(plan: Session) -> None:
     _log(plan, "split squat 8 8", TODAY)
     _log(plan, "dips 10 9", TODAY - timedelta(weeks=6))  # outside 4 weeks
@@ -104,7 +121,7 @@ def test_sets_done_with_a_weight_carry_it(plan: Session) -> None:
     recent = _section(summary(plan, TODAY, Options(weeks=4)), "## Sessions")
     assert "Hammer curl (Dumbbells): 10 / 10 / 9 at 12 / 12 / 14 kg" in recent
     assert "Hammer curl (Dumbbells): 12 / 11 at 10 kg" in recent
-    one = ai_summary.exercise(plan, "hammer-curl", None)
+    one = ai_summary.exercise(plan, "hammer-curl", None, TODAY)
     assert one is not None
     assert f"- {TODAY.isoformat()} (Dumbbells): 10 / 10 / 9 at 12 / 12 / 14 kg" in one
 
