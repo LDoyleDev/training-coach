@@ -147,9 +147,8 @@ class ProgressHandlers:
         """/progress: where every exercise stands, with Move up for any that are ready (not
         during a strength block, ADR-0028)."""
         with session_scope(me.sessions) as session:
-            standings = progress.overview(session)
-            if progress.holding(session, local_date(datetime.now(UTC), self.settings.tz)):
-                standings = progress.held(standings)  # the light start (ADR-0094)
+            on = local_date(datetime.now(UTC), self.settings.tz)
+            standings = progress.standings(session, on)  # the light start holds (ADR-0094)
             strength = self._in_strength_block(session)
         if update.effective_message is not None:
             text = progress_text(standings)
