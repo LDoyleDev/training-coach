@@ -36,13 +36,17 @@ def test_off_for_everyone_and_a_downgrade_keeps_the_rows(
                 " VALUES (1, '07:30:00', '20:00:00', 150, '2026-11-01')"
             )
         )
+    with engine.begin() as db:
+        before = db.execute(text("SELECT id FROM settings")).scalar_one()
     command.upgrade(cfg, AFTER)
     with engine.begin() as db:
+        assert db.execute(text("SELECT id FROM settings")).scalar_one() == before
         found = db.execute(text(f"SELECT protein_g, {COLUMNS} FROM settings")).all()  # noqa: S608 - constants
         assert found == [(150, 0, None, 0, 0, None)]
     for change in (
         "easy_start_weeks_light = 2, easy_start_weeks_lower = 1",
         "easy_start_weeks_light = -1",
+        "easy_start_weeks_lower = -1",
         "easy_start_told = 'soon'",
     ):
         with pytest.raises(IntegrityError), engine.begin() as db:
@@ -53,6 +57,7 @@ def test_off_for_everyone_and_a_downgrade_keeps_the_rows(
     columns = {c["name"] for c in inspect(engine).get_columns("settings")}
     assert not {c for c in columns if c.startswith("easy_start")}
     with engine.begin() as db:
-        assert db.execute(text("SELECT user_id, protein_g FROM settings")).all() == [(1, 150)]
+        kept = db.execute(text("SELECT id, user_id, protein_g FROM settings")).all()
+        assert kept == [(before, 1, 150)]
     engine.dispose()
     get_settings.cache_clear()

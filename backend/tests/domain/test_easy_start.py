@@ -53,6 +53,13 @@ def test_workouts_before_since_dont_count() -> None:
     assert state(setting, days(0, 2, 4, 10), day(11)).count == 1
 
 
+def test_workouts_while_it_was_off_still_count() -> None:
+    # off for the month after the first workout, then on again: those sessions counted (Decided 5)
+    month = days(0, 2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28, 30, 32, 35, 37, 39, 42)
+    assert state(Setting(False, since=day(0)), month, day(30)).phase is Phase.OFF
+    assert state(Setting(True, since=day(0)), month, day(43)).phase is Phase.DONE
+
+
 def test_the_light_start_counts_sessions_before_the_day() -> None:
     now = state(ON, THREE_A_WEEK, day(5))
     assert (now.phase, now.count, now.of, now.until) == (Phase.LIGHT, 3, 4, day(14))
@@ -114,6 +121,19 @@ def test_one_more_easy_week_brings_the_light_start_back() -> None:
     again = state(longer, THREE_A_WEEK, day(15))
     assert (again.phase, again.until) == (Phase.LIGHT, day(21))
     assert state(ON, THREE_A_WEEK, day(21)).extend is None  # 7 days on: no longer offered
+
+
+def test_one_more_easy_week_adds_7_days_to_a_phase_its_sessions_ran_long() -> None:
+    weekly = days(0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84)
+    lower = state(ON, weekly, day(23))  # the 4th session on day 21: the light start ended day 22
+    assert (lower.phase, lower.extend) == (Phase.LOWER, Phase.LIGHT)
+    again = state(extended(ON, Phase.LIGHT), weekly, day(23))
+    assert (again.phase, again.until) == (Phase.LIGHT, day(29))
+    assert state(extended(ON, Phase.LIGHT), weekly, day(29)).phase is Phase.LOWER
+    done = state(ON, weekly, day(78))  # the 8th from day 29 on day 77: one set lower ended day 78
+    assert (done.phase, done.extend) == (Phase.DONE, Phase.LOWER)
+    back = state(extended(ON, Phase.LOWER), weekly, day(78))
+    assert (back.phase, back.until, back.over_from) == (Phase.LOWER, day(85), day(85))
 
 
 def test_one_more_easy_week_brings_one_set_lower_back() -> None:
