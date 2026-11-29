@@ -62,7 +62,7 @@ def summary(session: Session, today: date, options: Options) -> str:
         f"Period: {period}. Today: {today.isoformat()}.",
         _position(session, today),
         _kit(session),
-        _exercises(session),
+        _exercises(session, today),
         _sessions(session, since),
         _tests(session, since),
         _habits(session, since, today),
@@ -101,9 +101,9 @@ def _kit(session: Session) -> str:
     return "\n".join(lines)
 
 
-def _exercises(session: Session) -> str:
+def _exercises(session: Session, today: date) -> str:
     lines = ["## Exercises: current step, last session there, best set, status"]
-    for s in progress.overview(session):
+    for s in progress.standings(session, today):  # the light start holds (ADR-0094)
         unit = UNITS[s.kind]
         last = " / ".join(f"{v}{unit}" for v in s.last) or "not done at this step yet"
         best = f"; best {s.best_set}{unit}" if s.best_set is not None else ""
@@ -263,13 +263,15 @@ def _daily_checks(session: Session, since: date | None) -> str:
     return "\n".join(lines)
 
 
-def exercise(session: Session, slug: str, since: date | None) -> str | None:
-    """One exercise: where the person is on its ladder and every set of it in the period;
-    None if there is no such exercise."""
+def exercise(session: Session, slug: str, since: date | None, today: date) -> str | None:
+    """One exercise: where the person is on its ladder on local day ``today`` and every set of
+    it in the period; None if there is no such exercise."""
     found = session.scalar(select(Exercise).where(Exercise.slug == slug))
     if found is None:
         return None
-    standing = next((s for s in progress.overview(session) if s.exercise_id == found.id), None)
+    standing = next(
+        (s for s in progress.standings(session, today) if s.exercise_id == found.id), None
+    )
     unit = UNITS[ExerciseKind(found.kind)]
     lines = [f"## {found.name}"]
     if standing is not None:

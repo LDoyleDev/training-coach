@@ -967,6 +967,14 @@ def ready(standings: list[Standing]) -> list[Ready]:
     return [Ready(s.exercise, s.slug) for s in standings if s.status is Progress.READY]
 
 
+def standings(session: Session, on: date) -> list[Standing]:
+    """``overview`` without trends as it stands on local day ``on``: ready reads as hold while
+    Move up waits (``holding``). Anything that says "ready" without trends reads this, so the
+    light start's hold has one path (ADR-0094 Decided 10)."""
+    found = overview(session)
+    return held(found) if holding(session, on) else found
+
+
 def held(standings: list[Standing]) -> list[Standing]:
     """``standings`` while Move up waits (``holding``): ready reads as hold, nothing else
     changes. The rule is still judged, so it is offered again once the wait is over."""
