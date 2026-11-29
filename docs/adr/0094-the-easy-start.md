@@ -110,15 +110,19 @@ start: one set fewer of each, session 3 of 8 (until at least 31 Dec)."
   it don't count. Turning it off and on keeps it.
 - `easy_start_weeks_light`, `easy_start_weeks_lower` (integers, 0): "One more easy week" taps per
   phase, at most 2 together.
-- `easy_start_told` (`light`, `lower`, `done`): the last phase a notice was written for, so each is
-  written once.
+- `easy_start_told` (text, at most 8 characters, null or `light`, `lower`, `done`): the last phase
+  a notice was written for, so each is written once.
 
-A restart sets `easy_start_from` to the day, both week counts to 0 and `easy_start_told` to null.
-"One more easy week" changes only its week count.
+Two checks hold the values: `easy_start_told` one of the three or null, and the week counts 0 or
+more, 2 at most together. A restart sets `easy_start_from` to the day, both week counts to 0 and
+`easy_start_told` to null. "One more easy week" changes only its week count.
 
 One migration, so its release changes live data. The three not-null columns (`easy_start` and the
-two week counts) get a server default (false, 0), so adding them to existing rows works on SQLite. These are ordinary settings: in the export, kept
-on a walkthrough consent withdrawal like minutes and kit (ADR-0092 Decided 2).
+two week counts) get a server default (false, 0), so adding them to existing rows works on SQLite;
+the checks rebuild `settings` in batch. Rows that exist before the release get `false`: nobody
+already training is put on an easy start, and they can turn it on in Account. These are ordinary
+settings: in the export, kept on a walkthrough consent withdrawal like minutes and kit (ADR-0092
+Decided 2).
 
 The default comes from the walk-through's answers (65 and over is capped at level 3), so a stored
 `true` sits close to "65 or over, or low function". The person sees it and decides before Save, as

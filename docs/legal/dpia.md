@@ -34,7 +34,10 @@ is required at this size (at most 5 members) is a question for the lawyer; it is
 - **The easy start** (ADR-0094) is one of those settings. Its default comes from the answers (65
   and over is capped at level 3), so a stored "on" sits close to "65 or over, or low function".
   The person sees it and decides before Save, as with the levels, and it stays after a
-  withdrawal like minutes and kit.
+  withdrawal like minutes and kit: what is kept is their own choice, which they can change at any
+  time, not the answers, and it doesn't say which answer suggested it (anyone can turn it on or
+  off). [lawyer: confirm a confirmed setting whose default came from health answers isn't health
+  data once the answers are gone; if it is, a withdrawal turns it off.]
 - **Not processed on the server:** the health questions' answers are worked out on the device and
   never sent (ADR-0085). Voice notes are transcribed and discarded, never written to disk.
 - **Where:** one server run by the controller [in Germany], on a Raspberry Pi; Telegram, Groq,
