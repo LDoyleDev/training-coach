@@ -69,7 +69,11 @@ start: one set fewer of each, session 3 of 8 (until at least 31 Dec)."
    of 3 or below, or when more than half of screens 4-6's questions were skipped. At level 4 it is
    off, labelled "New to strength work? Turn this on."
 5. **On and off at any time** on Account until the easy start is over. Turning it off and on
-   doesn't move the start: the phases still count from the first workout.
+   doesn't move the start: the phases still count from the first workout, and workouts logged
+   while it is off count too, since the protection comes from the training done (Context). So a
+   month of full sessions with it off can bring the easy start to its end; the switch is judged
+   as if on, so it is then over and no longer shows. Starting again is the restart (9), after a
+   gap.
 6. **Counted from the first logged workout** of one of the person's own sessions, not a walk logged
    through the bot or the plan's start day.
 7. **Sessions with days as a floor:** the light start runs the later of 4 sessions and 14 days;
