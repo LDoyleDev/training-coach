@@ -1720,6 +1720,7 @@ const EASY: NonNullable<TodayView['easy_start']> = {
   ending: false,
   restart: false,
   extend: null,
+  line: null,
 }
 
 /** serve(), with the easy start's offers answering `offer` (ADR-0094); the paths POSTed. */

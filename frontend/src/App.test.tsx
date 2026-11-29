@@ -176,6 +176,7 @@ describe('App', () => {
         ending: false,
         restart: false,
         extend: null,
+        line: null,
       }
       serveMap({ ...coverage, easy_start })
       render(<App />)
@@ -186,7 +187,14 @@ describe('App', () => {
 
   it('once the easy start is over, no line', async () => {
     const done = { phase: 'done', count: 0, of: 0, until: null, over_from: '2026-12-31' } as const
-    const easy_start = { ...done, fresh: false, ending: false, restart: false, extend: null }
+    const easy_start = {
+      ...done,
+      fresh: false,
+      ending: false,
+      restart: false,
+      extend: null,
+      line: null,
+    }
     serveMap({ ...coverage, easy_start })
     render(<App />)
     await screen.findByRole('heading', { name: 'Two sessions, one fixed order' })
