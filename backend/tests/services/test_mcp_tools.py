@@ -38,7 +38,7 @@ def test_no_daily_checks_says_so(session: Session) -> None:
 
 
 def test_an_unknown_exercise_is_none(session: Session) -> None:
-    assert ai_summary.exercise(session, "no-such-thing", None) is None
+    assert ai_summary.exercise(session, "no-such-thing", None, date(2026, 11, 29)) is None
 
 
 def test_the_guide_falls_back_to_its_address(monkeypatch: pytest.MonkeyPatch) -> None:

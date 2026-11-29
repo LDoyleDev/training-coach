@@ -128,6 +128,7 @@ export default function SessionPage() {
   const [easy, setEasy] = useState<EasyStart | null>(null) // the easy start's offers (ADR-0094)
   const [readinessNote, setReadinessNote] = useState<string | null>(null) // hard days (ADR-0046)
   const [dailyCheck, setDailyCheck] = useState<string | null>(null) // today's answers (ADR-0053)
+  const [easyLine, setEasyLine] = useState<string | null>(null) // the easy start's (ADR-0094)
   // What Undo takes back: a change's answer, or undefined to ask the server (C3). The key
   // starts the Undo afresh whenever today changes.
   const [undoOffer, setUndoOffer] = useState<UndoOffer | null | undefined>(undefined)
@@ -237,6 +238,7 @@ export default function SessionPage() {
     setEasy(today.easy_start ?? null)
     setReadinessNote(today.readiness_note ?? null)
     setDailyCheck(today.daily_check ?? null)
+    setEasyLine(today.easy_start?.line ?? null)
     setPlanned(today.planned ?? null)
     // An empty order can't be guided; treat it like nothing planned.
     if (!today.session || today.session.order.length === 0)
@@ -708,6 +710,7 @@ export default function SessionPage() {
           {session.ease_back.length > 0 && !easy?.restart && (
             <EaseBack ease={session.ease_back} busy={busy} onAnswer={answerEaseBack} />
           )}
+          {easyLine && <p className={card}>{easyLine}</p>}
           {session.length && (
             <LengthChoice
               session={session}

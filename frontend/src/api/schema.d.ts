@@ -1676,7 +1676,7 @@ export interface paths {
         /**
          * Move Up
          * @description Move up, as the bot's button: checked again now, so a stale or forged press changes
-         *     nothing, and held in a strength block (ADR-0025, ADR-0028).
+         *     nothing, and held in a strength block or the light start (ADR-0025, ADR-0028, ADR-0094).
          */
         post: operations["move_up_api_progress__slug__move_up_post"];
         delete?: never;
@@ -3059,7 +3059,7 @@ export interface components {
          *     least ``until``; the whole easy start over from ``over_from`` at the soonest. ``fresh``: the
          *     phase's first day with no session in it yet; ``ending``: the next session can be its last;
          *     ``restart``: offer "Start the easy start again"; ``extend``: the phase "One more easy week"
-         *     would bring back.
+         *     would bring back. ``line``: the overview's words for it, null when there is nothing to say.
          */
         EasyStartView: {
             /** Count */
@@ -3070,6 +3070,8 @@ export interface components {
             extend: ("light" | "lower") | null;
             /** Fresh */
             fresh: boolean;
+            /** Line */
+            line: string | null;
             /** Of */
             of: number;
             /** Over From */
@@ -4234,7 +4236,7 @@ export interface components {
              * Outcome
              * @enum {string}
              */
-            outcome: "moved" | "already_moved" | "not_ready" | "no_next_step" | "strength_block" | "stayed" | "level_set" | "same_level" | "stepped_down" | "no_step_below" | "stayed_down";
+            outcome: "moved" | "already_moved" | "not_ready" | "no_next_step" | "strength_block" | "light_start" | "stayed" | "level_set" | "same_level" | "stepped_down" | "no_step_below" | "stayed_down";
             /** Step */
             step: string | null;
             /** Warning */
