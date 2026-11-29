@@ -194,7 +194,7 @@ def run(
         slug = arguments.get("slug")
         if not isinstance(slug, str) or not SLUG.fullmatch(slug):
             raise BadArgumentsError("slug: lowercase letters, digits and dashes, like pull-up")
-        text = ai_summary.exercise(session, slug, today - timedelta(weeks=12))
+        text = ai_summary.exercise(session, slug, today - timedelta(weeks=12), today)
         if text is None:
             raise BadArgumentsError("no exercise has that slug; get_summary lists them")
     elif tool.name == "get_tests":
