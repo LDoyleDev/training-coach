@@ -15,7 +15,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # --- 2. Python dependencies ----------------------------------------------
-FROM docker.io/library/python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159 AS deps
+FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS deps
 COPY --from=ghcr.io/astral-sh/uv:0.8.17@sha256:e4644cb5bd56fdc2c5ea3ee0525d9d21eed1603bccd6a21f887a938be7e85be1 /uv /bin/uv
 # The Pi builds over a weak Wi-Fi link: v0.37.0's deploy failed on one download timing out
 # (30 s default). Allow longer, retry more, fetch fewer at once, and keep downloaded wheels in
@@ -28,7 +28,7 @@ COPY backend/ ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 
 # --- 3. Runtime ------------------------------------------------------------
-FROM docker.io/library/python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159 AS runtime
+FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runtime
 # How scripts/auto-deploy.sh finds this app's old images to remove, and only them.
 LABEL training-coach.app="true"
 RUN groupadd --system --gid 10001 app \
